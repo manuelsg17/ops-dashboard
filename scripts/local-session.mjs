@@ -2,7 +2,7 @@
 // ============================================================
 // local-session.mjs — abre sesion en el Supabase LOCAL sin tipear la password
 // ============================================================
-//   node scripts/local-session.mjs admin|kam|viewer|partner
+//   node scripts/local-session.mjs admin|kam|viewer|partner|hub
 //
 // Imprime un snippet JS para pegar en la consola del navegador con la app
 // abierta. Equivale a loguearse, pero por la API en vez del formulario.
@@ -21,7 +21,7 @@
 
 const API  = process.env.LOCAL_SUPABASE_URL || "http://127.0.0.1:54331";
 const PASS = "local-dev-1234";                       // ver supabase/seed.sql
-const ROLES = ["admin", "kam", "viewer", "partner"];
+const ROLES = ["admin", "kam", "viewer", "partner", "hub"];
 
 const rol = (process.argv[2] || "admin").toLowerCase();
 if (!ROLES.includes(rol)) {

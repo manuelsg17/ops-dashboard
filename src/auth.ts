@@ -142,7 +142,7 @@ export function userCan(perm) {
 
 export function _applyRoleGate() {
   // Esconde UI destructiva/de escritura segun rol. Se llama tras login y tras tab switch.
-  const esPartner = STATE.userRole === "partner";
+  const esPartner = STATE.userRole === "partner" || STATE.userRole === "hub";   // hub: superficie mínima igual que el partner
   // Un partner NUNCA sube archivos, sin importar canWrite: si por error alguien
   // le otorgara un permiso de escritura, igual no debe ver la UI de subida
   // (y RLS lo rechazaría de todos modos — esto solo evita ofrecerle algo que
@@ -155,6 +155,7 @@ export function _applyRoleGate() {
   document.body.classList.toggle("role-kam",    STATE.userRole === "kam");
   document.body.classList.toggle("role-viewer", STATE.userRole === "viewer");
   document.body.classList.toggle("role-partner", esPartner);
+  document.body.classList.toggle("role-hub", STATE.userRole === "hub");
 
   // ── Partner externo (Track C2): superficie mínima ────────────────────────
   // Se esconde TODA la navegación interna y se fuerza el portal. Esto es
@@ -523,7 +524,7 @@ export let _appInitialized = false;
 // Roles que dan acceso (2-oct-2026, auditoría de seguridad). Una cuenta SIN rol
 // (o con uno desconocido) no entra a la app: la base ya no le devuelve nada
 // (is_internal() / is_partner()), y en vez de una app vacía ve este aviso.
-const _ROLES_CON_ACCESO = ["admin", "kam", "viewer", "partner"];
+const _ROLES_CON_ACCESO = ["admin", "kam", "viewer", "partner", "hub"];
 function _mostrarSinPermiso(user) {
   const caja = document.querySelector("#loginScreen .login-box");
   if (!caja) return;

@@ -1,0 +1,478 @@
+/* Programa de lealtad (pestaña interna, portal y hub). Prefijo lea-. Tokens del sistema de diseño. */
+.lea-app {
+  --lea-fondo: var(--color-bg); --lea-sup: var(--color-surface-muted); --lea-borde: var(--color-border); --lea-tx: var(--color-text); --lea-tx2: var(--color-text-muted);
+  --lea-pri: var(--color-brand); --lea-pri-h: var(--color-brand-hover); --lea-bien: var(--color-ok-fg); --lea-alerta: var(--color-warn-fg); --lea-mal: var(--color-bad-fg);
+  --lea-foco: var(--color-text);
+  color: var(--lea-tx); font-size: 14px; line-height: 1.45;
+}
+.lea-app *, .lea-app *::before, .lea-app *::after { box-sizing: border-box; }
+.lea-app :focus-visible { outline: 2px solid var(--lea-foco); outline-offset: 2px; }
+.lea-shell { max-width: 1280px; margin: 0 auto; padding: 32px 24px 48px; }
+.lea-head h1 { font-size: 24px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.01em; }
+.lea-h2 { font-size: 18px; font-weight: 600; margin: 32px 0 16px; }
+.lea-mut { color: var(--lea-tx2); margin: 0; }
+.lea-sub { display: block; color: var(--lea-tx2); font-size: 12px; margin: 4px 0 0; }
+.lea-nota { color: var(--lea-tx2); font-size: 12px; margin: 16px 0 0; }
+.lea-num, .lea-tabla td.lea-num { font-variant-numeric: tabular-nums; }
+.lea-alerta { color: var(--lea-alerta); font-weight: 600; }
+.lea-ok { display: flex; gap: 8px; align-items: center; color: var(--lea-bien); font-weight: 600; margin: 12px 0 0; }
+
+/* Pestañas de vista */
+.lea-tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--lea-borde); margin: 24px 0 24px; overflow-x: auto; }
+.lea-tabs button { background: none; border: 0; padding: 12px 0; font: inherit; font-weight: 600; color: var(--lea-tx2); cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; min-height: 44px; }
+.lea-tabs button:hover { color: var(--lea-tx); }
+.lea-tabs button[aria-current="page"] { color: var(--lea-tx); border-bottom-color: var(--lea-pri); }
+
+/* Categorías */
+.lea-cat { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; height: 24px; padding: 0 8px;
+  border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid transparent; white-space: nowrap; }
+.lea-cat--oro { background: #FFF4D6; color: #7A4F00; border-color: #F2DA9A; }
+.lea-cat--plata { background: #EEF0F3; color: #48515D; border-color: #DADEE3; }
+.lea-cat--bronce { background: #F8E9DF; color: #8A3F12; border-color: #EBCBB5; }
+.lea-cat--pend { background: #FFFFFF; color: var(--lea-tx2); border: 1px dashed #C4C9D0; font-weight: 400; }
+.lea-cat--kam { border-style: dashed; }
+.lea-cat--fuerte.lea-cat--oro { background: #F5C451; color: #3D2800; border-color: #F5C451; }
+.lea-cat--fuerte.lea-cat--plata { background: #CDD2D9; color: #1B1F24; border-color: #CDD2D9; }
+.lea-cat--fuerte.lea-cat--bronce { background: #B8632C; color: #FFFFFF; border-color: #B8632C; }
+.lea-cat--xl { height: 40px; min-width: 120px; font-size: 18px; padding: 0 16px; margin: 8px 0; }
+
+/* KPI */
+.lea-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.lea-kpi { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding: 16px; border: 1px solid var(--lea-borde);
+  border-radius: 12px; background: var(--lea-fondo); font: inherit; color: inherit; text-align: left; }
+button.lea-kpi { cursor: pointer; }
+button.lea-kpi:hover { border-color: #C4C9D0; }
+.lea-kpi.is-on { border-color: var(--lea-tx); box-shadow: inset 0 0 0 1px var(--lea-tx); }
+.lea-kpi__l { font-size: 12px; color: var(--lea-tx2); margin: 0; }
+.lea-kpi__v { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.lea-kpi__v small { font-size: 14px; font-weight: 400; color: var(--lea-tx2); }
+.lea-kpi--oro { border-left: 4px solid #F5C451; }
+.lea-kpi--plata { border-left: 4px solid #CDD2D9; }
+.lea-kpi--bronce { border-left: 4px solid #B8632C; }
+.lea-kpi--pend { border-left: 4px dashed #C4C9D0; }
+.lea-kpis--hub { grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); }
+.lea-kpi--ancho { gap: 8px; }
+.lea-kpi--ancho .lea-barra-m { width: 100%; }
+
+/* Barra de filtros */
+.lea-barra { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; margin: 24px 0 16px; }
+.lea-campo { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--lea-tx2); }
+.lea-campo--full { width: 100%; }
+.lea-campo input, .lea-campo select, .lea-campo textarea, .lea-buscar {
+  height: 36px; padding: 0 12px; border: 1px solid var(--lea-borde); border-radius: 8px; background: var(--lea-fondo);
+  color: var(--lea-tx); font: 400 14px/1.4 inherit; font-family: inherit; min-width: 140px; }
+.lea-campo textarea { height: auto; padding: 8px 12px; resize: vertical; }
+.lea-campo input:disabled { background: var(--lea-sup); color: var(--lea-tx2); }
+.lea-campo input[aria-invalid="true"] { border-color: var(--lea-mal); }
+.lea-buscar { display: flex; align-items: center; gap: 8px; color: var(--lea-tx2); min-width: 240px; }
+.lea-buscar input { border: 0; outline: 0; font: inherit; color: var(--lea-tx); width: 100%; background: transparent; }
+.lea-buscar:focus-within { outline: 2px solid var(--lea-foco); outline-offset: 2px; }
+.lea-chips { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 16px; }
+.lea-chip { display: inline-flex; gap: 4px; align-items: center; height: 28px; padding: 0 4px 0 12px; border-radius: 999px; background: var(--lea-sup);
+  border: 1px solid var(--lea-borde); font-size: 12px; font-weight: 600; }
+.lea-chip button { display: grid; place-items: center; width: 24px; height: 24px; border: 0; background: none; border-radius: 999px; cursor: pointer; color: var(--lea-tx2); }
+.lea-chip button:hover { background: var(--lea-borde); }
+.lea-link { background: none; border: 0; padding: 0; color: var(--lea-tx); font: inherit; font-size: 12px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.lea-link:disabled { color: var(--lea-tx2); text-decoration: none; cursor: default; }
+
+/* Segmentado y filtros de grupo */
+.lea-seg { display: inline-flex; padding: 4px; gap: 4px; background: var(--lea-sup); border: 1px solid var(--lea-borde); border-radius: 8px; max-width: 100%; overflow-x: auto; }
+.lea-seg button { height: 28px; padding: 0 12px; border: 0; border-radius: 6px; background: none; font: inherit; font-weight: 600; color: var(--lea-tx2); cursor: pointer; white-space: nowrap; }
+.lea-seg button[aria-pressed="true"] { background: var(--lea-fondo); color: var(--lea-tx); box-shadow: 0 1px 2px rgba(27, 31, 36, .08); }
+.lea-filtros-g { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
+.lea-filtro { display: inline-flex; gap: 8px; align-items: center; height: 36px; padding: 0 12px; border: 1px solid var(--lea-borde); border-radius: 8px;
+  background: var(--lea-fondo); font: inherit; font-weight: 600; color: var(--lea-tx); cursor: pointer; }
+.lea-filtro .lea-num { color: var(--lea-tx2); font-weight: 400; }
+.lea-filtro:hover { border-color: #C4C9D0; }
+.lea-filtro.is-on { background: var(--lea-tx); border-color: var(--lea-tx); color: #FFFFFF; }
+.lea-filtro.is-on .lea-num { color: #D5D9DE; }
+.lea-filtro--bien:not(.is-on) { border-color: #A9DCC0; background: #EEF8F2; }
+
+/* Tablas */
+.lea-tabla-wrap { overflow: auto; border: 1px solid var(--lea-borde); border-radius: 12px; background: var(--lea-fondo); max-height: calc(100vh - 160px); }
+.lea-tabla { width: 100%; border-collapse: separate; border-spacing: 0; }
+.lea-tabla thead th { position: sticky; top: 0; z-index: 2; background: var(--lea-sup); text-align: left; font-size: 12px; font-weight: 600; color: var(--lea-tx2);
+  padding: 0 12px; height: 40px; border-bottom: 1px solid var(--lea-borde); white-space: nowrap; }
+.lea-tabla td, .lea-tabla tbody th { padding: 8px 12px; height: 48px; border-bottom: 1px solid var(--lea-borde); vertical-align: middle; text-align: left; font-weight: 400; }
+.lea-tabla tbody tr:last-child > * { border-bottom: 0; }
+.lea-tabla tbody tr:hover > * { background: #FAFBFC; }
+.lea-tabla tbody tr.is-sel > * { background: #EEF8F2; }
+.lea-tabla tbody th { position: sticky; left: 0; z-index: 1; background: var(--lea-fondo); min-width: 200px; }
+.lea-tabla thead th:first-child { left: 0; z-index: 3; }
+.lea-p { font-weight: 600; }
+.lea-td-check { width: 44px; text-align: center !important; }
+.lea-td-check input { width: 18px; height: 18px; }
+.lea-vacio { text-align: center !important; color: var(--lea-tx2); height: 96px !important; }
+.lea-tabla--tablero td { text-align: center; }
+.lea-tabla--tablero thead th:not(:first-child) { text-align: center; }
+.lea-td-final { border-left: 1px solid var(--lea-borde); }
+.lea-tabla--tablero thead th:last-child { border-left: 1px solid var(--lea-borde); }
+
+/* Encabezado con filtro */
+.lea-th-f { position: relative; padding: 0 4px !important; }
+.lea-th-btn { display: inline-flex; gap: 4px; align-items: center; height: 32px; padding: 0 8px; border: 0; border-radius: 6px; background: none;
+  font: inherit; font-size: 12px; font-weight: 600; color: var(--lea-tx2); cursor: pointer; }
+.lea-th-btn:hover, .lea-th-btn[aria-expanded="true"] { background: var(--lea-borde); color: var(--lea-tx); }
+.lea-th-f.is-on .lea-th-btn { color: var(--lea-tx); }
+.lea-th-n { display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--lea-tx); color: #FFFFFF; font-size: 11px; }
+.lea-fmenu { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); z-index: 5; width: 200px; padding: 12px; background: var(--lea-fondo);
+  border: 1px solid var(--lea-borde); border-radius: 12px; box-shadow: 0 8px 24px rgba(27, 31, 36, .12); text-align: left; font-size: 14px; color: var(--lea-tx); }
+.lea-tabla--tablero thead th:nth-last-child(-n+2) .lea-fmenu { left: auto; right: 0; transform: none; }
+.lea-fmenu__t { margin: 0 0 8px; font-size: 12px; color: var(--lea-tx2); font-weight: 400; }
+.lea-fmenu__op { display: flex; gap: 8px; align-items: center; height: 36px; padding: 0 4px; border-radius: 6px; cursor: pointer; font-weight: 400; }
+.lea-fmenu__op:hover { background: var(--lea-sup); }
+.lea-fmenu__op input { width: 16px; height: 16px; margin: 0; }
+.lea-fmenu__op .lea-num { margin-left: auto; color: var(--lea-tx2); }
+.lea-fmenu .lea-link { margin-top: 8px; }
+
+/* Tarjetas y botones */
+.lea-card { border: 1px solid var(--lea-borde); border-radius: 12px; padding: 16px; background: var(--lea-fondo); }
+.lea-card h3 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+.lea-card h4 { font-size: 14px; font-weight: 600; margin: 0; }
+.lea-card__h { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 12px; }
+.lea-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 8px;
+  border: 1px solid var(--lea-borde); background: var(--lea-fondo); color: var(--lea-tx); font: inherit; font-weight: 600; cursor: pointer; }
+.lea-btn:hover { background: var(--lea-sup); }
+.lea-btn--pri { background: var(--lea-pri); border-color: var(--lea-pri); color: #FFFFFF; }
+.lea-btn--pri:hover { background: var(--lea-pri-h); }
+.lea-btn:disabled { background: var(--lea-sup); border-color: var(--lea-borde); color: #8A929C; cursor: not-allowed; }
+.lea-icono { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: none; color: var(--lea-tx2); cursor: pointer; }
+.lea-icono:hover { background: var(--lea-sup); color: var(--lea-tx); }
+.lea-dato { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 8px 0 0; line-height: 1.2; }
+.lea-dato small { font-size: 12px; font-weight: 400; color: var(--lea-tx2); }
+.lea-barra-m { height: 8px; border-radius: 999px; background: var(--lea-sup); border: 1px solid var(--lea-borde); overflow: hidden; margin-top: 8px; }
+.lea-barra-m__f { display: block; height: 100%; background: var(--lea-alerta); border-radius: 999px; }
+.lea-barra-m__f.is-ok { background: var(--lea-bien); }
+
+/* Landing list */
+.lea-landing { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+.lea-aside { position: sticky; top: 16px; display: grid; gap: 4px; }
+.lea-aside .lea-btn { margin-top: 16px; width: 100%; }
+.lea-res h4 { display: flex; justify-content: space-between; margin: 16px 0 8px; font-size: 14px; }
+.lea-res h4 .lea-num { color: var(--lea-tx2); font-weight: 400; }
+.lea-res ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.lea-res li { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; }
+.lea-res li .lea-cat { min-width: 0; height: 20px; font-size: 11px; }
+
+/* Portal */
+.lea-hero { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; flex-wrap: wrap; padding: 24px; background: var(--lea-sup); border: 0; }
+.lea-hero p { margin: 0; max-width: 560px; }
+.lea-hero__lado { display: grid; gap: 8px; justify-items: end; }
+.lea-pilares { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.lea-pilar .lea-card__h { margin-bottom: 8px; }
+.lea-fuente { display: flex; gap: 4px; align-items: center; margin: 4px 0 0; font-size: 12px; color: var(--lea-tx2); }
+.lea-metas { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12px; }
+.lea-metas li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--lea-borde); }
+.lea-pruebas { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12px; }
+.lea-pruebas li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--lea-borde); }
+.lea-cortes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lea-cortes > div { padding: 8px 12px; background: var(--lea-sup); border-radius: 8px; }
+.lea-cortes b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.lea-cortes .lea-sub { margin: 0; }
+
+.lea-reporte { margin-top: 32px; }
+.lea-pasos { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 12px; flex-wrap: wrap; }
+.lea-pasos li { padding: 4px 12px; border-radius: 999px; background: var(--lea-sup); color: var(--lea-tx2); }
+.lea-pasos li.is-on { background: var(--lea-tx); color: #FFFFFF; font-weight: 600; }
+.lea-pasos li.is-ok { background: #EEF8F2; color: #13683B; }
+.lea-reporte__grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; }
+.lea-reporte__form { display: grid; gap: 24px; }
+.lea-paso { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; }
+.lea-paso__n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--lea-tx); color: #FFFFFF; font-weight: 600; font-size: 12px; }
+.lea-reporte__nums { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.lea-reporte__nums fieldset { border: 1px solid var(--lea-borde); border-radius: 12px; padding: 12px 16px 16px; margin: 0; display: grid; gap: 12px; min-width: 0; }
+.lea-reporte__nums legend { font-weight: 600; padding: 0 4px; }
+.lea-reporte__nums input { min-width: 0; width: 100%; }
+.lea-reporte__res { background: var(--lea-sup); border-radius: 12px; padding: 16px; align-self: start; }
+.lea-reporte__res .lea-btn { width: 100%; margin-top: 16px; }
+
+.lea-detalle, .lea-portal > .lea-card { margin-top: 32px; }
+.lea-ms-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.lea-ms { border: 1px solid var(--lea-borde); border-radius: 12px; padding: 12px; display: grid; gap: 8px; align-content: start; }
+.lea-ms header { display: flex; justify-content: space-between; }
+.lea-ms dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 12px; }
+.lea-ms dt { color: var(--lea-tx2); } .lea-ms dd { margin: 0; font-variant-numeric: tabular-nums; }
+.lea-fb { margin: 0; padding: 8px 12px; background: var(--lea-sup); border-radius: 8px; font-size: 12px; }
+.lea-thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
+.lea-thumbs img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--lea-borde); display: block; }
+.lea-thumbs figure { position: relative; margin: 0; }
+.lea-thumbs figure .lea-icono { position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; background: var(--lea-fondo); border: 1px solid var(--lea-borde); border-radius: 999px; }
+
+/* Hub */
+.lea-hub { display: grid; gap: 24px; align-items: start; }
+.lea-hub.con-panel { grid-template-columns: minmax(0, 1fr) 380px; }
+.lea-tabla--hub td { text-align: center; }
+.lea-tabla--hub thead th:not(:first-child) { text-align: center; }
+.lea-prueba-c { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 88px; height: 40px; padding: 0 8px;
+  border: 1px dashed #C4C9D0; border-radius: 8px; background: var(--lea-fondo); font: inherit; cursor: pointer; line-height: 1.15; }
+.lea-prueba-c b { font-size: 14px; font-variant-numeric: tabular-nums; }
+.lea-prueba-c span { font-size: 11px; color: var(--lea-tx2); }
+.lea-prueba-c.is-ok { border-style: solid; border-color: var(--lea-borde); background: var(--lea-sup); }
+.lea-prueba-c:hover { border-color: var(--lea-tx2); }
+.lea-prueba-c.is-act { border: 2px solid var(--lea-tx); }
+.lea-panel { position: sticky; top: 16px; display: grid; gap: 16px; }
+.lea-panel .lea-card__h { margin: 0; }
+.lea-panel__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lea-panel__grid input, .lea-panel__grid select { min-width: 0; width: 100%; }
+.lea-check { display: flex; gap: 8px; align-items: center; min-height: 36px; cursor: pointer; }
+.lea-check input { width: 18px; height: 18px; margin: 0; }
+.lea-panel .lea-sub { margin: 0; }
+.lea-subir { position: relative; display: flex; gap: 8px; align-items: center; justify-content: center; height: 44px; border: 1px dashed #C4C9D0;
+  border-radius: 8px; color: var(--lea-tx); font-weight: 600; cursor: pointer; }
+.lea-subir:hover { background: var(--lea-sup); }
+.lea-subir input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.lea-subir:focus-within { outline: 2px solid var(--lea-foco); outline-offset: 2px; }
+.lea-panel__pie { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 16px; border-top: 1px solid var(--lea-borde); }
+.lea-panel__pie p { margin: 0; display: grid; }
+.lea-panel__pie .lea-dato { margin: 0; }
+
+@media (max-width: 1100px) {
+  .lea-pilares { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lea-hub.con-panel { grid-template-columns: 1fr; }
+  .lea-panel { position: static; }
+}
+@media (max-width: 760px) {
+  .lea-shell { padding: 16px 16px 48px; }
+  .lea-tabs { gap: 16px; margin: 16px 0; }
+  .lea-kpis, .lea-kpis--hub { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .lea-kpi--ancho { grid-column: 1 / -1; }
+  .lea-barra { gap: 8px; }
+  .lea-barra .lea-campo, .lea-buscar { flex: 1 1 140px; min-width: 0; }
+  .lea-campo select, .lea-campo input { min-width: 0; width: 100%; }
+  .lea-landing, .lea-reporte__grid, .lea-reporte__nums, .lea-ms-grid, .lea-pilares { grid-template-columns: 1fr; }
+  .lea-aside { position: static; }
+  .lea-hero__lado { justify-items: start; }
+  .lea-tabla tbody th { min-width: 150px; }
+  .lea-btn, .lea-campo input, .lea-campo select, .lea-buscar, .lea-filtro { height: 44px; }
+  .lea-panel__grid { grid-template-columns: 1fr; }
+}
+.lea-ms-card { margin-top: 32px; }
+.lea-h4 { display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 600; margin: 24px 0 12px; }
+.lea-h4 .lea-mut { font-weight: 400; font-size: 12px; }
+.lea-landing .lea-tabla td { white-space: nowrap; padding: 8px; }
+.lea-landing .lea-tabla .lea-cat { min-width: 56px; }
+.lea-landing > *, .lea-hub > *, .lea-reporte__grid > * { min-width: 0; }
+
+/* ── Segunda versión: portal orientado a la acción y hub con rúbrica ── */
+.lea-card .lea-h4 { display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 600; margin: 24px 0 12px; }
+.lea-card h4 + .lea-sub, .lea-paso h4 { margin-top: 0; }
+.lea-paso h4 { margin-bottom: 4px; }
+.lea-hero { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.lea-hero__cat { display: grid; gap: 8px; justify-items: start; }
+.lea-hero__cat .lea-cat--xl { margin: 0; }
+.lea-hero__por { display: grid; gap: 8px; padding-left: 32px; border-left: 1px solid var(--lea-borde); }
+.lea-hero__por > p { margin: 0; }
+.lea-separa { display: flex; gap: 8px; flex-wrap: wrap; }
+.lea-separa__i { display: inline-flex; gap: 8px; align-items: center; height: 36px; padding: 0 4px 0 12px; border-radius: 8px; background: var(--lea-fondo);
+  border: 1px solid var(--lea-borde); color: var(--lea-tx); text-decoration: none; font-weight: 600; font-size: 12px; }
+.lea-separa__i:hover { border-color: var(--lea-tx2); }
+.lea-separa__i .lea-cat { min-width: 0; height: 24px; }
+.lea-ahora { margin-top: 32px; }
+.lea-ahora .lea-h2 { margin-top: 0; }
+.lea-tarea { display: flex; gap: 12px; align-items: center; padding: 16px; border-radius: 12px; border: 1px solid var(--lea-borde);
+  border-left: 4px solid var(--lea-pri); background: var(--lea-fondo); color: var(--lea-tx); text-decoration: none; }
+.lea-tarea > span:nth-child(2) { display: grid; flex: 1; }
+.lea-tarea.is-ok { border-left-color: var(--lea-bien); }
+.lea-tarea.is-ok svg { color: var(--lea-bien); }
+a.lea-tarea:hover { background: var(--lea-sup); }
+.lea-tarea__ir { height: 36px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 8px; background: var(--lea-pri); color: #FFFFFF; font-weight: 600; }
+.lea-cal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 16px 0 0; padding: 0; }
+.lea-cal li { display: grid; gap: 4px; padding: 12px 8px 0 0; border-top: 3px solid var(--lea-borde); font-size: 12px; color: var(--lea-tx2); }
+.lea-cal li b { color: var(--lea-tx); font-size: 14px; }
+.lea-cal li.is-ok { border-top-color: var(--lea-bien); }
+.lea-cal li.is-on { border-top-color: var(--lea-pri); }
+.lea-checks { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 12px; }
+.lea-checks li { display: flex; gap: 8px; align-items: flex-start; }
+.lea-checks li svg { flex: none; margin-top: 1px; }
+.lea-checks li.is-ok svg { color: var(--lea-bien); }
+.lea-checks li.is-no svg { color: var(--lea-mal); }
+.lea-para-oro { margin: 12px 0 0; padding: 8px 12px; border-radius: 8px; background: #FFF8E6; font-size: 12px; }
+.lea-err { font-style: normal; color: var(--lea-mal); font-size: 12px; }
+.lea-campo input[aria-invalid="true"] { border-color: var(--lea-mal); background: #FFF6F6; }
+.lea-fila { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin: 12px 0 4px; }
+.lea-crece { flex: 1 1 280px; }
+.lea-reporte { scroll-margin-top: 16px; }
+.lea-pilar { scroll-margin-top: 16px; }
+.lea-empuja { margin-left: auto; }
+.lea-kpi--yo { border-color: var(--lea-tx); }
+.lea-info, .lea-aviso { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 8px 12px; border-radius: 8px; font-size: 12px; }
+.lea-info { background: var(--lea-sup); color: var(--lea-tx2); }
+.lea-aviso { background: #FFF8E6; color: #6B4500; }
+.lea-grupo-f { border: 0; border-top: 1px solid var(--lea-borde); padding: 12px 0 0; margin: 0; display: grid; gap: 8px; min-width: 0; }
+.lea-grupo-f legend { font-weight: 600; padding: 0 8px 0 0; }
+.lea-grupo-f[disabled] { opacity: .5; }
+.lea-span2 { grid-column: 1 / -1; }
+.lea-panel__grid .lea-campo:has(.lea-span2) { grid-column: 1 / -1; }
+.lea-criterios { display: grid; gap: 0; }
+.lea-criterios .lea-check { min-height: 32px; }
+.lea-criterios .lea-check span:nth-of-type(1) { flex: 1; }
+.lea-panel__pie .lea-dato small { font-size: 12px; }
+.lea-ok-box { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px; border-radius: 8px; background: #EEF8F2; }
+.lea-ok-box .lea-ok { margin: 0; }
+@media (max-width: 760px) {
+  .lea-hero { grid-template-columns: 1fr; gap: 16px; }
+  .lea-hero__por { padding-left: 0; border-left: 0; padding-top: 16px; border-top: 1px solid var(--lea-borde); }
+  .lea-cal { grid-template-columns: 1fr 1fr; row-gap: 12px; }
+  .lea-empuja { margin-left: 0; width: 100%; }
+  .lea-tarea { flex-wrap: wrap; }
+}
+.lea-panel { max-height: calc(100vh - 32px); overflow: auto; overscroll-behavior: contain; }
+.lea-panel__pie { position: sticky; bottom: -16px; background: var(--lea-fondo); padding-bottom: 16px; margin-bottom: -16px; z-index: 1; }
+@media (max-width: 1100px) { .lea-panel { max-height: none; overflow: visible; } }
+.lea-info svg, .lea-aviso svg { flex: none; margin-top: 2px; }
+
+/* ── Tercera versión: cola del KAM, detalle del partner, próximo nivel y 2ª pregunta ── */
+.lea-cola { margin-bottom: 24px; border-left: 4px solid var(--lea-pri); }
+.lea-cola h3 { display: flex; gap: 8px; align-items: center; }
+.lea-cola .lea-tabla-wrap { margin-top: 12px; max-height: none; }
+.lea-cola__res span + span { margin-left: 4px; }
+.lea-cola-mini { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; padding: 8px 12px; border-radius: 8px; background: var(--lea-sup); font-size: 12px; }
+.lea-acciones { display: flex; gap: 8px; align-items: flex-end; justify-content: flex-end; flex-wrap: wrap; min-width: 260px; }
+.lea-btn--ok { background: var(--lea-bien); border-color: var(--lea-bien); color: #FFFFFF; }
+.lea-btn--ok:hover { background: #17824A; }
+.lea-p--btn { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--lea-tx); cursor: pointer; text-align: left;
+  text-decoration: underline; text-decoration-color: #C4C9D0; text-underline-offset: 3px; }
+.lea-p--btn:hover { text-decoration-color: var(--lea-tx); }
+.lea-velo { position: fixed; inset: 0; background: rgba(27, 31, 36, .32); z-index: 10; }
+.lea-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); z-index: 11; overflow: auto; background: var(--lea-fondo);
+  padding: 24px; box-shadow: -8px 0 24px rgba(27, 31, 36, .12); display: grid; gap: 16px; align-content: start; }
+.lea-drawer .lea-card__h { margin: 0; }
+.lea-drawer h3 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+.lea-det__final { display: flex; gap: 16px; align-items: center; padding: 16px; border-radius: 12px; background: var(--lea-sup); }
+.lea-det__final .lea-cat--xl { margin: 0; }
+.lea-det__final p { margin: 0; }
+.lea-det { list-style: none; margin: 0; padding: 0; display: grid; }
+.lea-det li { padding: 12px 0; border-bottom: 1px solid var(--lea-borde); }
+.lea-det__h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.lea-drawer .lea-h4 { margin: 8px 0 0; }
+.lea-drawer__pie { padding-top: 8px; }
+.lea-meta-t { font-size: 18px; font-weight: 600; }
+.lea-aviso--fuerte { margin: 0 0 16px; font-size: 14px; padding: 12px 16px; }
+.lea-tarea.is-alerta { border-left-color: var(--lea-alerta); }
+.lea-tarea.is-alerta svg { color: var(--lea-alerta); }
+.lea-p2 { background: var(--lea-sup); border-radius: 8px; padding: 12px; border-top: 0; }
+.lea-p2 legend { float: left; width: 100%; margin-bottom: 4px; }
+.lea-grupo-f--sub { border-top: 1px dashed var(--lea-borde); }
+.lea-prueba-c sup { font-size: 10px; margin-left: 2px; color: var(--lea-alerta); }
+@media (max-width: 760px) {
+  .lea-acciones { justify-content: flex-start; min-width: 220px; }
+  .lea-drawer { padding: 16px; }
+}
+
+/* ── 4ª vuelta: panel del hub como cajón fijo (siempre visible al tocar «Evaluar») ── */
+.lea-app .lea-hub.con-panel { grid-template-columns: minmax(0, 1fr); padding-right: 460px; }
+.lea-app .lea-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); max-height: none; z-index: 40;
+  border-radius: 0; border-left: 1px solid var(--lea-borde); box-shadow: -12px 0 32px rgba(15, 23, 42, .14);
+  overflow: auto; overscroll-behavior: contain; padding: 20px; align-content: start;
+  /* Cada fila a su alto real: con el panel más bajo que su contenido, la grilla encogía el selector
+     «Prueba 1/2/3» (tiene overflow, su mínimo automático es 0) hasta dejarlo como una franja de 10 px. */
+  grid-auto-rows: max-content; }
+@media (max-width: 1100px) { .lea-app .lea-hub.con-panel { padding-right: 0; } }
+.lea-app .lea-panel .lea-panel__pie { position: sticky; bottom: -20px; background: var(--lea-fondo); margin: 0 -20px; padding: 12px 20px; border-top: 1px solid var(--lea-borde); }
+/* Horas: texto de 24 h + botón «Ahora» */
+.lea-app .lea-hora__in { display: flex; gap: 8px; align-items: center; }
+.lea-app .lea-hora__in input { width: 7ch; min-width: 0; flex: 1; font-variant-numeric: tabular-nums; }
+.lea-app .lea-btn--chico { height: 36px; padding: 0 10px; font-size: 13px; }
+.lea-app .lea-seg--sn { display: flex; }
+.lea-app .lea-seg--sn button { flex: 1; min-height: 36px; }
+.lea-app .lea-check--alerta { margin-top: 8px; }
+.lea-app .lea-criterios .lea-check span .lea-sub { display: inline; }
+
+/* ── 5ª vuelta: archivo de llamadas, «Tu mes» del KAM ── */
+.lea-app .lea-mes { margin-bottom: 16px; }
+.lea-app .lea-mes__lista { list-style: none; margin: 0; padding: 0; display: grid; }
+.lea-app .lea-mes__lista > li { display: grid; grid-template-columns: 24px 92px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--lea-borde); }
+.lea-app .lea-mes__lista > li:first-child { border-top: 0; }
+.lea-app .lea-mes__lista > li.is-ok .lea-mes__i { color: var(--lea-bien); }
+.lea-app .lea-mes__i { color: var(--lea-tx2); display: flex; }
+.lea-app .lea-mes__cuando { font-size: 12px; font-weight: 600; color: var(--lea-tx2); }
+.lea-app .lea-mes__t { display: grid; }
+.lea-app .lea-mes__lista > li.lea-mes__sub { display: block; padding: 0 0 12px 36px; border-top: 0; }
+.lea-app .lea-strikes { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 12px; }
+@media (max-width: 640px) {
+  .lea-app .lea-mes__lista > li { grid-template-columns: 24px minmax(0, 1fr); }
+  .lea-app .lea-mes__cuando { grid-column: 2; }
+  .lea-app .lea-mes__t, .lea-app .lea-mes__lista > li > :last-child:not(.lea-mes__t) { grid-column: 2; }
+  .lea-app .lea-mes__lista > li.lea-mes__sub { padding-left: 0; }
+}
+.lea-app .lea-cola__lista { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.lea-app .lea-cola__item { display: grid; grid-template-columns: minmax(180px, 1.2fr) minmax(0, 2fr) auto; gap: 12px 24px; align-items: center; padding: 12px 16px; border: 1px solid var(--lea-borde); border-radius: 12px; }
+.lea-app .lea-cola__quien { display: grid; gap: 2px; min-width: 0; }
+.lea-app .lea-cola__quien .lea-link { margin-top: 4px; overflow-wrap: anywhere; }
+.lea-app .lea-cola__datos { display: flex; gap: 24px; flex-wrap: wrap; margin: 0; }
+.lea-app .lea-cola__datos dt { font-size: 12px; color: var(--lea-tx2); }
+.lea-app .lea-cola__datos dd { margin: 2px 0 0; font-variant-numeric: tabular-nums; font-weight: 600; }
+.lea-app .lea-cola__acc { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: end; }
+@media (max-width: 900px) {
+  .lea-app .lea-cola__item { grid-template-columns: minmax(0, 1fr); }
+  .lea-app .lea-cola__acc { justify-content: flex-start; }
+}
+
+/* ── Cajón del partner por encima del encabezado de la app + vista por pilar ── */
+/* Sobre la barra superior (z 300) y debajo de los diálogos (--z-dialog): si no, la barra tapaba el
+   encabezado del panel (nombre del partner y botón cerrar). */
+.lea-app .lea-velo { z-index: 400; }
+.lea-app .lea-drawer { z-index: 401; }
+.lea-det__x { margin-top: 8px; }
+.lea-det__acc { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.lea-campo--fila { flex-direction: row; align-items: center; gap: 8px; }
+.lea-link--btn { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; cursor: pointer; color: var(--lea-tx2); text-decoration: underline; text-underline-offset: 3px; }
+.lea-partes { display: flex; flex-wrap: wrap; gap: 4px; }
+.lea-parte { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: var(--lea-sup); font-size: 12px; white-space: nowrap; }
+.lea-parte b { font-weight: 600; }
+.lea-parte.is-ok svg { color: #1A7F37; }
+.lea-parte.is-no svg { color: var(--lea-alerta); }
+.lea-nota--regla { margin: 8px 0 0; }
+.lea-tabla--pilar td, .lea-tabla--pilar th { vertical-align: middle; }
+.lea-estado { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--lea-sup); white-space: nowrap; }
+.lea-estado--validado { color: #1A7F37; }
+.lea-estado--enviado { color: #9A6700; }
+.lea-estado--corregir, .lea-estado--sin { color: var(--lea-alerta); }
+.lea-app .lea-seg--ciudades { margin: 12px 0 0; }
+.lea-app .lea-seg--ciudades button { height: auto; min-height: 36px; display: inline-flex; align-items: center; gap: 8px; }
+.lea-app .lea-seg--ciudades .lea-cat { margin: 0; }
+/* Panel del hub: por encima de la barra superior y con la X siempre a la vista */
+.lea-app .lea-panel { z-index: 401; }
+.lea-app .lea-panel > .lea-card__h { position: sticky; top: -20px; z-index: 2; background: var(--lea-fondo); margin: -20px -20px 0; padding: 16px 20px 12px; border-bottom: 1px solid var(--lea-borde); }
+/* Carga manual */
+.lea-cg-archivo { position: relative; cursor: pointer; }
+.lea-cg-archivo input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.lea-app textarea#leaCgTexto { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; resize: vertical; }
+.lea-cg-errores { margin: 0; padding-left: 20px; color: var(--lea-alerta); font-size: 13px; display: grid; gap: 2px; max-height: 180px; overflow: auto; }
+
+.lea-app .lea-intro { margin: 0 0 16px; }
+/* Portal: lista de lo que falta, con botón a los formularios que dependen del partner */
+.lea-app .lea-faltan { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.lea-app .lea-faltan li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--lea-borde); border-radius: 8px; background: var(--lea-fondo); }
+.lea-app .lea-faltan li > span:first-child { min-width: 0; }
+.lea-app .lea-faltan li > .lea-sub { text-align: right; flex: none; max-width: 45%; }
+.lea-app .lea-reporte { scroll-margin-top: 96px; }
+/* Lo que te toca: lo completo en una línea; la cola con acciones en una sola fila */
+.lea-app .lea-tareas-ok { display: flex; gap: 6px; align-items: center; margin: 4px 0 0; color: var(--lea-tx2); font-size: 13px; }
+.lea-app .lea-tareas-ok svg { color: #1A7F37; flex: none; }
+.lea-app .lea-cola__acc--fila { justify-content: flex-end; align-items: center; }
+/* La página ya trae su encabezado (título + frescura): sin el hueco grande arriba del contenido */
+.lea-app .lea-shell { padding-top: 8px; }
+/* Columna de acciones de ancho fijo: los datos quedan alineados entre filas aunque una esté corrigiendo */
+@media (min-width: 901px) {
+  .lea-app .lea-cola__item { grid-template-columns: minmax(180px, 1.2fr) minmax(0, 2fr) 300px; }
+  .lea-app .lea-cola__acc .lea-crece { flex-basis: 100%; }
+}
+/* Portal: cada formulario (llamadas, comunicaciones) como bloque propio, con aire entre título, texto y campos */
+.lea-app .lea-portal .lea-reporte { display: grid; gap: 12px; margin-top: 24px; padding: 16px 20px; border: 1px solid var(--lea-borde); border-radius: 12px; background: var(--lea-fondo); }
+.lea-app .lea-portal .lea-reporte > h4 { display: flex; gap: 8px; align-items: center; margin: 0; }
+.lea-app .lea-portal .lea-reporte > p { margin: 0; }
+.lea-app .lea-portal .lea-reporte .lea-acciones { margin: 0; justify-content: flex-end; }
+.lea-app .lea-portal > h4 { margin: 32px 0 8px; }
+.lea-app .lea-ahora h3 .lea-sub { display: inline; font-weight: 400; }
+/* Plazos: partner (día 5) e interno (día 15) */
+.lea-app .lea-plazos { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 4px 0 12px; }
+.lea-app .lea-plazo { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--lea-tx2); }
+.lea-app .lea-plazo svg { flex: none; }
+.lea-app .lea-plazo.is-cerca b { color: #9A6700; }
+.lea-app .lea-plazo.is-vencido b { color: #CF222E; }
+.lea-app .lea-aviso-plazo { display: grid; gap: 2px; margin: 8px 0 16px; padding: 12px 16px; border-radius: 8px; border-left: 4px solid #BF8700; background: #FFF8C5; color: #3B2300; }
+.lea-app .lea-aviso-plazo.is-vencido { border-left-color: #CF222E; background: #FFEBE9; color: #4A0A0A; }
+[data-theme="dark"] .lea-app .lea-aviso-plazo { background: #3B2E0A; color: #F5E7B5; }
+[data-theme="dark"] .lea-app .lea-aviso-plazo.is-vencido { background: #3D1214; color: #FFD7D5; }

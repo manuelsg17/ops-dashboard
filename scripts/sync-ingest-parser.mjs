@@ -9,28 +9,30 @@
 //   npm run sync:ingest -- --check   falla si estan desincronizadas (lo usa el CI)
 import { readFileSync, writeFileSync } from "node:fs";
 
-const ORIGEN  = "src/domain/taxiparks.ts";
-const DESTINO = "supabase/functions/ingest-taxiparks/taxiparks.ts";
-const AVISO =
+// Pares origen → copia dentro de cada Edge Function.
+const PARES = [
+  ["src/domain/taxiparks.ts", "supabase/functions/ingest-taxiparks/taxiparks.ts"],
+  ["src/domain/lealtadIngesta.ts", "supabase/functions/lealtad-ingesta/lealtadIngesta.ts"]
+];
+const aviso = (origen) =>
 `// ⚠️ ARCHIVO GENERADO — NO EDITAR ACA.
-// Copia exacta de ${ORIGEN}, sincronizada por scripts/sync-ingest-parser.mjs.
+// Copia exacta de ${origen}, sincronizada por scripts/sync-ingest-parser.mjs.
 // Editá el original y corré \`npm run sync:ingest\`. El CI falla si difieren.
 `;
 
-const contenido = AVISO + readFileSync(ORIGEN, "utf8");
-
-if (process.argv.includes("--check")) {
-  let actual = "";
-  try { actual = readFileSync(DESTINO, "utf8"); } catch { /* no existe */ }
-  if (actual !== contenido) {
-    console.error(
-      `\n✗ ${DESTINO} esta desincronizado con ${ORIGEN}.\n` +
-      `  Corré: npm run sync:ingest\n`
-    );
-    process.exit(1);
+let malos = 0;
+for (const [ORIGEN, DESTINO] of PARES) {
+  const contenido = aviso(ORIGEN) + readFileSync(ORIGEN, "utf8");
+  if (process.argv.includes("--check")) {
+    let actual = "";
+    try { actual = readFileSync(DESTINO, "utf8"); } catch { /* no existe */ }
+    if (actual !== contenido) {
+      console.error(`\n✗ ${DESTINO} esta desincronizado con ${ORIGEN}.\n  Corré: npm run sync:ingest\n`);
+      malos++;
+    } else console.log(`✓ ${DESTINO} sincronizado con ${ORIGEN}`);
+  } else {
+    writeFileSync(DESTINO, contenido);
+    console.log(`✓ ${DESTINO} regenerado desde ${ORIGEN}`);
   }
-  console.log(`✓ ${DESTINO} sincronizado con ${ORIGEN}`);
-} else {
-  writeFileSync(DESTINO, contenido);
-  console.log(`✓ ${DESTINO} regenerado desde ${ORIGEN}`);
 }
+if (malos) process.exit(1);

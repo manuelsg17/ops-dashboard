@@ -41,7 +41,8 @@ from (values
   ('11111111-1111-1111-1111-111111111111','admin@local.test',  'admin',   null),
   ('22222222-2222-2222-2222-222222222222','kam@local.test',    'kam',     'Ana'),
   ('33333333-3333-3333-3333-333333333333','viewer@local.test', 'viewer',  null),
-  ('44444444-4444-4444-4444-444444444444','partner@local.test','partner', null)
+  ('44444444-4444-4444-4444-444444444444','partner@local.test','partner', null),
+  ('66666666-6666-6666-6666-666666666666','hub@local.test',    'hub',     null)
 ) as u(id, email, rol, kam)
 on conflict (id) do nothing;
 

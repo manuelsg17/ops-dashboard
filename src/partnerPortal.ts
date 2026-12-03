@@ -42,10 +42,12 @@ import { ensureFullRendColumns, ensurePartnerLogos } from "./data.js";
 import { ensureApex } from "./charts.js";
 import { ChartRegistry } from "./core/chartRegistry.js";
 import { veredictoMercado, subflotasDe, tipoSubflota } from "./domain/portalPartner";
+import { lealtadPartnerCargar, lealtadPartnerHTML } from "./lealtadPortal";
+import { renderLealtadHub } from "./lealtadHub";
 
 // Rótulos con clave explícita (check:drift verifica que existan en los 3 idiomas).
 const _TIPO = { fleet: "pt.tipo.fleet", tuktuk: "pt.tipo.tuktuk", delivery: "pt.tipo.delivery", cargo: "pt.tipo.cargo", otra: "pt.tipo.otra", taxi: "pt.tipo.taxi" };
-const _TAB = { resumen: "pt.tab.resumen", desempeno: "pt.tab.desempeno", subflotas: "pt.tab.subflotas", datos: "pt.tab.datos" };
+const _TAB = { resumen: "pt.tab.resumen", desempeno: "pt.tab.desempeno", subflotas: "pt.tab.subflotas", datos: "pt.tab.datos", lealtad: "pt.tab.lealtad" };
 const _AT = { diario: "pt.at.diario", semanal: "pt.at.semanal", mensual: "pt.at.mensual" };
 const _VER = { mejor: "pt.mkt.ver.mejor", peor: "pt.mkt.ver.peor", normal: "pt.mkt.ver.normal" };
 
@@ -636,10 +638,12 @@ function _pedirColumnas() {
 }
 
 // ── RENDER ───────────────────────────────────────────────────────────────────
-const _TABS = [["resumen", "activity"], ["desempeno", "chart-line"], ["subflotas", "users"], ["datos", "table"]];
+const _TABS = [["resumen", "activity"], ["desempeno", "chart-line"], ["subflotas", "users"], ["datos", "table"], ["lealtad", "star"]];
 export function renderPartnerPortal() {
   const box = document.getElementById("portalContent");
   if (!box) return;
+  // Rol hub: su única pantalla es el registro de pruebas del Mystery Shopper (nada de rendimiento).
+  if (STATE.userRole === "hub") { renderLealtadHub(box); return; }
   // B12: no pintar números de otra escala bajo el rótulo de la elegida.
   if (!escalaLista(STATE)) {
     const esc = STATE.curMode === "mensual" ? "datos.cargandoMensual" : STATE.curMode === "diario" ? "datos.cargandoDiario" : "datos.cargandoSemanal";
@@ -671,12 +675,13 @@ export function renderPartnerPortal() {
 
   let cuerpo;
   _pendientes.length = 0;
-  if (PORTAL_STATE.tab === "datos") cuerpo = _tabDatos();
+  if (PORTAL_STATE.tab === "lealtad") { lealtadPartnerCargar(renderPartnerPortal); cuerpo = lealtadPartnerHTML(); }
+  else if (PORTAL_STATE.tab === "datos") cuerpo = _tabDatos();
   else if (PORTAL_STATE.tab === "subflotas") cuerpo = _tabSubflotas();
   else if (!rows.length) cuerpo = emptyState({ title: t("portal.sinDatos"), text: t("portal.sinDatosSub"), icon: "calendar" });
   else cuerpo = PORTAL_STATE.tab === "desempeno" ? _tabDesempeno(rows) : _tabResumen(rows);
 
-  box.innerHTML = `<div class="pp pt">${hero}${tabs}${_filtros()}${cuerpo}</div>`;
+  box.innerHTML = `<div class="pp pt">${hero}${tabs}${PORTAL_STATE.tab === "lealtad" ? "" : _filtros()}${cuerpo}</div>`;
   const dib = _pendientes.splice(0);
   dib.forEach(([id, opts]) => { try { _dibujar(id, opts); } catch (_) { /* el gráfico es accesorio */ } });
 }

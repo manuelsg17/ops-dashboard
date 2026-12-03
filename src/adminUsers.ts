@@ -49,7 +49,7 @@ export function AU_PERMISOS_LIST() { return [
   ["manage:users",      t("au.permManageUsers")]
 ]; }
 
-export const AU_ROLES = ["admin", "kam", "viewer", "partner"];
+export const AU_ROLES = ["admin", "kam", "viewer", "partner", "hub"];
 
 // ── CARGA ────────────────────────────────────────────────────────────────────
 export async function auLoadUsers() {
@@ -270,6 +270,7 @@ function _roleMeta(r) {
     kam:     { icon: "user",     label: t("au.rol.kamLabel"),     desc: t("au.rol.kamDesc") },
     viewer:  { icon: "eye",      label: t("au.rol.viewerLabel"),  desc: t("au.rol.viewerDesc") },
     partner: { icon: "building", label: t("au.rol.partnerLabel"), desc: t("au.rol.partnerDesc") },
+    hub:     { icon: "map-pin",  label: t("au.rol.hubLabel"),     desc: t("au.rol.hubDesc") },
     // Sin rol (2-oct-2026): NO tiene acceso (la base exige un rol explícito).
     // Antes se mostraba como "viewer" y una cuenta registrada sola pasaba
     // desapercibida.

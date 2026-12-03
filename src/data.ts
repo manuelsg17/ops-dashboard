@@ -904,7 +904,7 @@ function _applyMetasProyectosSeguimiento(metas, proyectos, seguimiento, opts = {
   // Re-render solo si el usuario ya está parado en un tab que depende de esto
   // y no se pintó en el dispatch inmediato de loadFromSupabase (porque estos
   // datos todavía no habían llegado).
-  if (STATE.userRole !== "partner") {          // el portal no usa nada de esto
+  if (STATE.userRole !== "partner" && STATE.userRole !== "hub") {          // el portal no usa nada de esto
     if (STATE.curTab === "seguimiento" && typeof renderSeguimiento === "function")   renderSeguimiento();
     // Rendimiento también lee las metas (la barra de avance de sus tarjetas, vía
     // metas.metasResumenPais). Antes la vista se re-pintaba sola con un vigilante
@@ -1603,11 +1603,11 @@ export async function _renderActiveTabAfterLoad() {
       if (_NEED_FULL_COLS_LOAD.has(STATE.curTab) && typeof ensureFullRendColumns === "function") {
         try { await ensureFullRendColumns(); } catch (e) { /* nunca bloquear el render */ }
       }
-      if (_NEED_MENSUAL_LOAD.has(STATE.curTab) && STATE.userRole !== "partner") {
+      if (_NEED_MENSUAL_LOAD.has(STATE.curTab) && STATE.userRole !== "partner" && STATE.userRole !== "hub") {
         try { await loadMensualIfNeeded(true); } catch (e) { /* nunca bloquear el render */ }
       }
       // Partner externo: su unica vista es el portal (Track C2).
-      if (STATE.userRole === "partner" && typeof renderPartnerPortal === "function") {
+      if ((STATE.userRole === "partner" || STATE.userRole === "hub") && typeof renderPartnerPortal === "function") {
         renderPartnerPortal();
       } else {
       if (STATE.curTab === "rend")                                        renderRend();

@@ -1,0 +1,94 @@
+/* dev/portalMejoras.css — Maqueta ?ui=portalmejoras (SOLO dev). Prefijo pmj-.
+   Lo demás usa el CSS real del portal (pp-/pt-/ui-). */
+.pmj-root { position: fixed; inset: 0; z-index: 100000; overflow: auto; background: var(--color-bg); font-family: var(--font-sans); color: var(--color-text); }
+.pmj-shell { max-width: 1180px; margin: 0 auto; padding: 16px 20px 60px; display: flex; flex-direction: column; gap: 14px; }
+
+/* Barra de la maqueta (no es parte del portal) */
+.pmj-ctl { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; padding: 12px 14px; border: 1px dashed var(--color-border); border-radius: 12px; background: var(--color-surface); }
+.pmj-ctl b { display: block; font-size: 14px; }
+.pmj-ctl small { color: var(--color-text-muted); font-size: 12px; }
+.pmj-ctl__sw { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--color-text-muted); }
+.pmj-ctl__sw > span { margin-left: 6px; font-weight: 600; }
+.pmj-det { width: 100%; font-size: 12.5px; }
+.pmj-det summary { cursor: pointer; color: var(--color-brand); }
+.pmj-notas { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; color: var(--color-text-muted); }
+
+/* Marcas de lo nuevo */
+.pmj-nuevo { font-size: 10.5px; font-weight: 700; letter-spacing: .02em; color: #6d28d9; background: rgba(124,58,237,.1); border-radius: 999px; padding: 2px 8px; }
+.pmj-es-nuevo { outline: 2px dashed rgba(124,58,237,.45); outline-offset: 3px; }
+.pmj-es-nuevo--in { border-radius: 10px; }
+.pmj-ph { color: var(--color-text-subtle); font-size: 13px; background: var(--color-fill-soft); box-shadow: none; }
+.pmj-ph small { font-size: 11.5px; }
+
+/* 1. Ritmo para la meta */
+.pmj-goals { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.pmj-ritmo { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; background: var(--color-fill-soft); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+.pmj-ritmo__n { display: flex; align-items: baseline; gap: 6px; }
+.pmj-ritmo__n span, .pmj-ritmo__n small { color: var(--color-text-muted); font-size: 12px; }
+.pmj-ritmo__n b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.pmj-ritmo--nivel { justify-content: space-between; }
+.pmj-ver { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+.pmj-ver--ok { color: var(--color-ok-solid); background: rgba(22,163,74,.1); }
+.pmj-ver--bad { color: var(--color-bad-solid); background: rgba(220,38,38,.08); }
+
+/* 2. Fecha de los datos */
+.pmj-fecha { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; border-radius: 10px; padding: 2px 4px; }
+.pmj-fecha__per { font-size: 15px; font-weight: 700; }
+.pmj-fecha__st { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-muted); }
+.pmj-fecha__st i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.pmj-fecha__st--ok i { background: var(--color-ok-solid); }
+.pmj-fecha__st--warn { color: var(--color-warn-solid, #b45309); }
+.pmj-fecha__st--warn i { background: var(--color-warn-solid, #d97706); }
+
+/* 3. Ejecutivo de cuenta */
+.pmj-kam { display: flex; gap: 12px; align-items: center; }
+.pmj-kam__av { width: 46px; height: 46px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; background: var(--color-brand); color: #fff; flex: none; }
+.pmj-kam b { display: block; font-size: 15px; }
+.pmj-kam small { display: block; color: var(--color-text-muted); font-size: 12px; }
+.pmj-kam__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pmj-kam__btns a { text-decoration: none; }
+.pmj-wa { background: #1faa59; border-color: #1faa59; }
+
+/* 4. Retención */
+.pmj-ret { display: flex; gap: 4px; flex-wrap: wrap; }
+.pmj-p { color: var(--color-border); display: inline-flex; }
+.pmj-p.is-on { color: var(--color-brand); }
+.pmj-ret__txt { margin: 10px 0 0; font-size: 14px; }
+
+/* 5. Embudo */
+.pmj-emb { display: flex; flex-direction: column; gap: 8px; }
+.pmj-emb__row { display: grid; grid-template-columns: 90px 1fr 50px 40px 80px; gap: 10px; align-items: center; font-size: 13px; }
+.pmj-emb__row small { color: var(--color-text-muted); font-size: 11.5px; }
+.pmj-emb__bar { position: relative; height: 14px; background: var(--color-fill-soft); border-radius: 999px; }
+.pmj-emb__bar span { display: block; height: 100%; border-radius: 999px; background: var(--color-brand); }
+.pmj-emb__bar i { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #6d28d9; }
+.pmj-leg-bar { width: 18px; height: 10px; border-radius: 999px; background: var(--color-brand); }
+
+/* 6. Canales */
+.pmj-can-list { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.pmj-can { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(60px, 1fr) 38px; gap: 10px; align-items: center; }
+.pmj-can > span { display: flex; align-items: center; gap: 7px; line-height: 1.25; }
+.pmj-can b { text-align: right; font-variant-numeric: tabular-nums; }
+.pmj-can i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.pmj-can--partner { background: var(--color-brand); }
+.pmj-can--yango { background: #2a78d6; }
+.pmj-can--otro { background: var(--color-text-subtle); }
+.pmj-leg-sq { width: 10px; height: 10px; border-radius: 3px; }
+
+/* 7. Proyección */
+.pmj-svg { width: 100%; height: auto; }
+.pmj-svg__t { font-size: 10px; fill: var(--color-text-muted); }
+.pmj-svg__meta { stroke: var(--color-ok-solid); stroke-dasharray: 4 4; }
+.pmj-svg__band { fill: var(--color-brand); opacity: .1; }
+.pmj-svg__hist { fill: none; stroke: var(--color-brand); stroke-width: 2.5; }
+.pmj-svg__proy { fill: none; stroke: var(--color-brand); stroke-width: 2.5; stroke-dasharray: 6 5; }
+.pmj-svg__dh { fill: var(--color-brand); }
+.pmj-svg__dp { fill: var(--color-surface); stroke: var(--color-brand); stroke-width: 2; }
+
+@media (max-width: 600px) {
+  .pmj-shell { padding: 12px 12px 40px; }
+  .pmj-fecha { align-items: flex-start; width: 100%; }
+  .pmj-ver { margin-left: 0; }
+  .pmj-emb__row { grid-template-columns: 72px 1fr 40px 36px; }
+  .pmj-emb__med { display: none; }
+}

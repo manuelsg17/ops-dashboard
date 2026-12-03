@@ -21,7 +21,7 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-const ROLES_VALIDOS = ["admin", "kam", "viewer", "partner"];
+const ROLES_VALIDOS = ["admin", "kam", "viewer", "partner", "hub"];
 
 // GitHub Pages se retiró (24-sep-2026): su dominio ya no está permitido (2-oct-2026).
 const ALLOWED_ORIGINS = [

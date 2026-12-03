@@ -32,3 +32,11 @@ Thumbs.db
 /*.xlsx
 /top5_por_ciudad_dbids.csv
 0
+
+# Datos REALES del programa de lealtad (Park Monthly Tracker) para la maqueta y la
+# verificacion del motor. Solo locales: el repo es publico.
+/src/dev/lealtad/*.local.json
+
+# Material de trabajo con partners reales y guías internas: solo locales (repo público).
+/docs/partners/
+/docs/compras-yandex-ya-purchaser.md

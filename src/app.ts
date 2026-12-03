@@ -518,7 +518,7 @@ export function switchTab(tab) {
     document.body.classList.toggle("present-mode", tab === "present2");
     // Ocultar el sidebar de filtros en tabs donde no aplica (Fase 7): la data de
     // Configuración/Calculadora/Data Raw no depende de Escala/Fechas/Ciudad/KAM.
-    const NO_SIDEBAR_TABS = new Set(["config", "calculator", "rawdata", "seguimiento"]);
+    const NO_SIDEBAR_TABS = new Set(["config", "calculator", "rawdata", "seguimiento", "lealtad"]);
     document.body.classList.toggle("no-sidebar", NO_SIDEBAR_TABS.has(tab));
     // Guardar filtros actuales antes de cambiar
     STATE.savedFilters = {
@@ -546,7 +546,7 @@ export function switchTab(tab) {
     const LAZY_TAB_CONTENT = {
       present2: "present2Content",
       calculator: "calculatorContent", config: "configContent", portal: "portalContent",
-      rawdata: "rawdataContent"
+      rawdata: "rawdataContent", lealtad: "lealtadContent"
     };
     const lazyBox = LAZY_TAB_CONTENT[tab] && document.getElementById(LAZY_TAB_CONTENT[tab]);
     if (lazyBox && !lazyBox.innerHTML.trim()) {
@@ -627,7 +627,7 @@ export function switchTab(tab) {
         if (STATE._tabRenderId !== tokenAtDispatch || STATE.curTab !== tab) return;
       }
       marcarPasoCarga(lazyBox, "detalle");
-      if (_NEED_MENSUAL.has(tab) && STATE.userRole !== "partner" && typeof loadMensualIfNeeded === "function") {
+      if (_NEED_MENSUAL.has(tab) && (STATE.userRole !== "partner" && STATE.userRole !== "hub") && typeof loadMensualIfNeeded === "function") {
         try { await loadMensualIfNeeded(true); } catch (e) { /* nunca bloquear el render */ }
         if (STATE._tabRenderId !== tokenAtDispatch || STATE.curTab !== tab) return;
       }
@@ -655,6 +655,7 @@ export function switchTab(tab) {
       if (tab === "rend"        && STATE.rawData.length)                           renderRend();
       if (tab === "rawdata")                                                        renderRawData();
       if (tab === "seguimiento")                                                    renderSeguimiento();
+      if (tab === "lealtad" && typeof renderLealtad === "function")                 renderLealtad();
       if (tab === "config")                                                         renderConfig();
       if (tab === "present2"    && STATE.rawData.length && typeof renderPresent2 === "function")    renderPresent2();
       if (tab === "calculator"  && STATE.rawData.length && typeof renderCalculator === "function")   renderCalculator();
@@ -986,7 +987,7 @@ export function applyFilters() {
   }
 
   // Partner externo: su unica vista es el portal (Track C2).
-  if (STATE.userRole === "partner") {
+  if ((STATE.userRole === "partner" || STATE.userRole === "hub")) {
     if (typeof renderPartnerPortal === "function") renderPartnerPortal();
     return;
   }
@@ -1239,7 +1240,7 @@ export function setTheme(pref) {
 function _repintarPorTema() {
   _pintarMenuTema();
   if (!STATE.rawData || !STATE.rawData.length) return;
-  if (STATE.userRole === "partner") {
+  if ((STATE.userRole === "partner" || STATE.userRole === "hub")) {
     if (typeof renderPartnerPortal === "function") { if (typeof destroyAllCharts === "function") destroyAllCharts(); renderPartnerPortal(); }
     return;
   }

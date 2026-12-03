@@ -27,6 +27,7 @@ import "./styles/views/rendimiento.css"; import "./styles/ring.css";   // Fase 8
 import "./styles/views/presentacion.css";
 import "./styles/views/caratula.css";   // carátula del deck (30-sep-2026)
 import "./styles/views/seguimiento.css";
+import "./styles/views/lealtad.css";
 import "./styles/views/portal.css";
 import { createClient } from "@supabase/supabase-js";
 import { t } from "./core/i18n";
@@ -226,6 +227,14 @@ if (import.meta.env.DEV && new URLSearchParams(location.search).get("ui") === "s
 if (import.meta.env.DEV && new URLSearchParams(location.search).get("ui") === "portal") {
   import("./dev/portal").then(m => m.mountPortal()).catch(err => console.error("[portal]", err));
 }
+// Maqueta de las mejoras del portal del partner (SOLO dev): ?ui=portalmejoras. Mismo mecanismo.
+if (import.meta.env.DEV && new URLSearchParams(location.search).get("ui") === "portalmejoras") {
+  import("./dev/portalMejoras").then(m => m.mountPortalMejoras()).catch(err => console.error("[portalmejoras]", err));
+}
+// Maqueta del Programa de lealtad (SOLO dev): ?ui=lealtad. Mismo mecanismo.
+if (import.meta.env.DEV && new URLSearchParams(location.search).get("ui") === "lealtad") {
+  import("./dev/lealtad/maqueta").then(m => m.mountLealtad()).catch(err => console.error("[lealtad]", err));
+}
 // Maqueta de las 3 mejoras de Seguimiento (SOLO dev): ?ui=segmejoras. Mismo mecanismo.
 if (import.meta.env.DEV && new URLSearchParams(location.search).get("ui") === "segmejoras") {
   import("./dev/segmejoras").then(m => m.mountSegMejoras()).catch(err => console.error("[segmejoras]", err));
@@ -254,7 +263,8 @@ const _VIEW_IMPORTERS = {
                        .then(([a, m]) => ({ ...a, ...m })),
   portal:      () => import("./partnerPortal.js"),
   rawdata:     () => import("./rawdata.js"),
-  seguimiento: () => import("./seguimiento.js")
+  seguimiento: () => import("./seguimiento.js"),
+  lealtad:     () => import("./lealtad.js")
 };
 
 const _loadedModules = {};

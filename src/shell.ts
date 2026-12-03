@@ -35,7 +35,8 @@ export const NAV_GROUPS = [
     { id: "seguimiento", label: "nav.seguimiento",  icon: "list-check" }
   ] },
   { label: "nav.grupo.entregables", items: [
-    { id: "present2",    label: "nav.present2",     icon: "presentation" }
+    { id: "present2",    label: "nav.present2",     icon: "presentation" },
+    { id: "lealtad",     label: "nav.lealtad",      icon: "star" }
   ] },
   { label: "nav.grupo.datos", items: [
     { id: "rawdata",     label: "nav.dataRaw",      icon: "table" },
@@ -49,7 +50,7 @@ export const NAV_GROUPS = [
 // no ve ninguna (su única vista es el portal). No es seguridad: es no ofrecer
 // UI que no corresponde.
 export function tabsVisibles(rol) {
-  if (rol === "partner") return [];
+  if (rol === "partner" || rol === "hub") return [];
   return NAV_GROUPS.flatMap(g => g.items.map(i => i.id));
 }
 
@@ -162,6 +163,7 @@ const TAB_META = {
   rend:        { title: "nav.rendimiento",  sub: "shell.sub.rend",        chips: _CHIPS_FILTRO, line: () => STATE.rendLine || LINEA_DEF },
   calculator:  { title: "nav.calculadora",  sub: "shell.sub.calculator" },
   seguimiento: { title: "nav.seguimiento",  sub: "shell.sub.seguimiento" },
+  lealtad:     { title: "nav.lealtad",      sub: "shell.sub.lealtad" },
   rawdata:     { title: "nav.dataRaw",      sub: "shell.sub.rawdata" },
   config:      { title: "nav.config",       sub: "shell.sub.config" },
   portal:      { title: "shell.portal.titulo" }
@@ -230,7 +232,7 @@ export function renderPageHeader() {
   }
   const tab = STATE.curTab || "rend";
   const meta = TAB_META[tab];
-  const esPartner = STATE.userRole === "partner";
+  const esPartner = STATE.userRole === "partner" || STATE.userRole === "hub";
   const pn = document.getElementById("shellPartnerName");
   if (pn) pn.textContent = esPartner ? _nombresPartner() : "";
   if (!meta) { host.innerHTML = ""; return; }
@@ -267,8 +269,8 @@ export function renderPageHeader() {
   // Nunca al partner: "faltan N períodos" es información interna.
   const fr = !esPartner && _TABS_CON_FRESCURA.has(tab) && STATE._frescuraUI ? STATE._frescuraUI : null;
   host.innerHTML = pageHeader({
-    title: t(meta.title),
-    subtitle: esPartner ? _nombresPartner() : (meta.sub ? t(meta.sub) : undefined),
+    title: STATE.userRole === "hub" ? t("lea.h.titulo") : t(meta.title),
+    subtitle: STATE.userRole === "hub" ? undefined : esPartner ? _nombresPartner() : (meta.sub ? t(meta.sub) : undefined),
     actions: acciones ? rawHtml(acciones) : undefined,
     chips,
     chipsLabel: t("shell.chips.aria"),
