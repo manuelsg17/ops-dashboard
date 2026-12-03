@@ -175,4 +175,6 @@ Una función por pilar que replica exactamente la fórmula del Sheet (§1) y dev
 
 **Pendiente**:
 - UFC: cómo contar las clases sin duplicar autos (revisión interna de Manuel).
-- Producción: migración, despliegue de `admin-users` (rol `hub`) y de `lealtad-ingesta`, y su token. Todo requiere OK de Manuel.
+- Cuentas de hub: Manuel crea los usuarios y les asigna el rol `hub` en Configuración → Usuarios.
+
+**En producción (3-dic-2026, OK de Manuel)**: migración aplicada y batería de permisos corrida en producción (revertida); `admin-users` con rol `hub` y `lealtad-ingesta` con su token desplegadas; `scripts/lealtad-social.mjs` + tarea mensual `lealtad-redes-mensual` (día 1); noviembre ya cargado (93 filas, 37 partners, 16 nombres sin cruzar).
